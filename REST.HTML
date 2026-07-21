@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Life Restaurant | Bakı</title>
+    <!-- Google Fonts və FontAwesome İkonları -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #D4AF37; /* Qızılı */
+            --bg-dark: #0B0C10; /* Premium Qara */
+            --bg-card: #1F2833; /* Kart fonu */
+            --text-light: #F5F5F5;
+            --text-muted: #C5C6C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Naviqasiya Səthi */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 12, 16, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Giriş (Hero) Bölməsi */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Ümumi Bölmə Stiləri */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-family: 'Playfair Display', serif;
+            font-size: 36px;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Haqqımızda & Özəlliklər */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Rezervasiya Formu */
+        .reservation-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: var(--bg-dark);
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #bfa030;
+        }
+
+        /* Rəylər (Reviews) */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: var(--primary-color);
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Əlaqə və Məlumat */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-list i {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .info-list h4 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .social-icons a {
+            color: var(--text-light);
+            font-size: 24px;
+            margin-right: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050508;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Mobil Cihazlar Üçün Uyğunluq */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+            .form-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Naviqasiya -->
+    <header>
+        <div class="logo">RICH LIFE</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Ana Səhifə</a></li>
+                <li><a href="#about">Özəlliklər</a></li>
+                <li><a href="#reservation">Rezervasiya</a></li>
+                <li><a href="#reviews">Rəylər</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Səhifəsi -->
+    <section id="home" class="hero">
+        <h1>Rich Life Restaurant</h1>
+        <p>Bakının qəlbində, möhtəşəm interyer, canlı musiqi performansı və ləziz təamların birləşdiyi unikal məkan.</p>
+        <div class="btn-group">
+            <a href="https://digitalmenucheck.com" target="_blank" class="btn"><i class="fas fa-utensils"></i> Menyunu İzlə</a>
+            <a href="#reservation" class="btn"><i class="fas fa-calendar-alt"></i> Masa Rezerv Et</a>
+        </div>
+    </section>
+
+    <!-- Özəlliklər Bölməsi -->
+    <section id="about">
+        <h2 class="section-title">Xidmətlərimiz & Atmosfer</h2>
+        <div class="about-grid">
+            <div class="feature-card">
+                <i class="fas fa-music"></i>
+                <h3>Canlı Musiqi & Əyləncə</h3>
+                <p>Peşəkar musiqiçilərin ifasında axşamlarınızı unudulmaz edəcək canlı musiqi və əyləncə proqramları.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-gem"></i>
+                <h3>Özəl Interyer & Localar</h3>
+                <p>Doğum günləri, özəl bayramlar və dostlarınızla keçirəcəyiniz xoş anlar üçün VIP localar və zərif dizayn.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-hamburger"></i>
+                <h3>Geniş Menyu Seçimi</h3>
+                <p>Səhər yeməyi, günorta naharı, şam yeməyi, dadlı desertlər və zəngin bar/bira seçimləri ilə xidmətinizdəyik.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Çatdırılma & Paket</h3>
+                <p>İçəridə yüksək xidmətlə yanaşı, temassız çatdırılma və paket servisi imkanlarımız mövcuddur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rezervasiya Bölməsi -->
+    <section id="reservation" style="background-color: #0f1115;">
+        <h2 class="section-title">Onlayn Masa Rezervasiyası</h2>
+        <div class="reservation-container">
+            <form action="#" method="POST" onsubmit="alert('Rezervasiya sorğunuz qəbul edildi! Sizinlə tezliklə əlaqə saxlanılacaq.'); return false;">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Adınız və Soyadınız</label>
+                        <input type="text" id="name" required placeholder="Məs. Əli Əliyev">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon Nömrəniz</label>
+                        <input type="tel" id="phone" required placeholder="Məs. 050 854 03 33">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date">Tarix</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Qonaq Sayı</label>
+                        <select id="guests">
+                            <option value="1">1 Nəfər</option>
+                            <option value="2" selected>2 Nəfər</option>
+                            <option value="3">3 Nəfər</option>
+                            <option value="4">4 Nəfər</option>
+                            <option value="5+">5+ Nəfər (Özəl Loca)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Xüsusi İstəklər (Doğum günü partiyası, nargile istəyi və s.)</label>
+                    <textarea id="notes" rows="4" placeholder="Qeydlərinizi bura yaza bilərsiniz..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Rezervasiyanı Tamamla</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Rəylər Bölməsi -->
+    <section id="reviews">
+        <h2 class="section-title">Müştərilərimizin Rəyləri</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Sevinc Abbasova</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <p>"Məkanın içi çox gözəldir. Yemeklər lezzətli və servis yaxşıdır. Əyləncəni və musiqiçiləri həqiqətən çox bəyəndik!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Rövşən Nəzərov</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <p>"Yeməklər dadlıdır, məkanın daxili dekorasiyası və atmosferi çox gözəldir. Doğum günü partiyaları üçün çox əyləncəli və maraqlı yerdir. Locada əla vaxt keçirdik."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Aleksandr Logunov</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+                <p>"Möhtəşəm bir yerdir! Çay dəstgahı və dekorasiya heyranedicidir. Rahat dincəlmək üçün ideal məkandır."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Əlaqə Bölməsi -->
+    <section id="contact" style="background-color: #0f1115;">
+        <h2 class="section-title">Bizimlə Əlaqə</h2>
+        <div class="contact-grid">
+            <div>
+                <ul class="info-list">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Ünvanımız</h4>
+                            <p>94 Gara Garayev avenue, Bakı, Azərbaycan</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>İş Saatları</h4>
+                            <p>Hər gün: 12:00 - 06:00</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p><a href="tel:0508540333" style="color:white; text-decoration:none;">050 854 03 33</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-wallet"></i>
+                        <div>
+                            <h4>Orta Qiymət & Ödəniş</h4>
+                            <p>Kişi başı: ₼20–80 <br> Nağd, Bank kartları və NFC ilə mobil ödəniş keçərlidir.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="social-icons" style="margin-top: 30px;">
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <p style="display:inline-block; font-size:14px; color:var(--text-muted);">Bizi sosial şəbəkələrdə izləyin</p>
+                </div>
+            </div>
+            <div>
+                <!-- Google Maps Xəritə yerləşdirmə simulyasiyası -->
+                <div style="width: 100%; height: 300px; background-color: var(--bg-dark); border-radius: 8px; border: 1px solid rgba(212,175,55,0.2); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 20px;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 50px; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="margin-bottom: 10px;">Xəritədə Naviqasiya</h4>
+                    <p style="font-size: 14px; color:var(--text-muted); margin-bottom: 15px;">Qara Qarayev prospektində yerləşən ünvanımızı xəritədə tapın.</p>
+                    <a href="https://maps.app.goo.gl/mYjxuixNptbRKmTe7" target="_blank" class="btn" style="padding: 8px 20px; font-size: 12px;">Yol Tarifi Al (Google Maps)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Rich Life Restaurant. Bütün hüquqlar qorunur.</p>
+    </footer>
+
+</body>
+</html>
